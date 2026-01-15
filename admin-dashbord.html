@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxRide Admin Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    :root{
+      --bg: #0f1115;
+      --sidebar-bg: #15171c;
+      --accent: #0d6efd;
+      --card-bg: #1a1c23;
+      --text-light: #eaeaea;
+      --text-muted: #999;
+      --radius: 12px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-light);
+      display:flex;
+      min-height:100vh;
+    }
+    a{text-decoration:none;color:inherit;}
+    /* Sidebar */
+    .sidebar{
+      width:250px;
+      background: var(--sidebar-bg);
+      display:flex;
+      flex-direction:column;
+      padding-top:20px;
+      position:fixed;
+      height:100%;
+    }
+    .sidebar h2{
+      color:white;
+      text-align:center;
+      margin-bottom:30px;
+    }
+    .sidebar a{
+      padding:15px 25px;
+      color:var(--text-light);
+      display:flex;
+      align-items:center;
+      gap:10px;
+      transition:0.2s;
+    }
+    .sidebar a:hover{
+      background:var(--accent);
+      border-radius: var(--radius);
+      color:white;
+    }
+    .main-content{
+      margin-left:250px;
+      padding:20px;
+      width:100%;
+    }
+    .top-bar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:30px;
+    }
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+      gap:20px;
+    }
+    .card{
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      box-shadow:0 4px 12px rgba(0,0,0,0.3);
+    }
+    .card h3{
+      font-size:18px;
+      margin-bottom:10px;
+      color:var(--text-muted);
+    }
+    .card p{
+      font-size:24px;
+      font-weight:bold;
+      color:white;
+    }
+    @media(max-width:768px){
+      .sidebar{position:relative;width:100%;height:auto;display:flex;flex-direction:row;overflow-x:auto;}
+      .main-content{margin-left:0;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>LuxRide Admin</h2>
+    <a href="#"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+    <a href="vehicles.html"><i class="fa-solid fa-car"></i> Vehicles</a>
+    <a href="bookings.html"><i class="fa-solid fa-calendar-check"></i> Bookings</a>
+    <a href="users.html"><i class="fa-solid fa-users"></i> Users</a>
+    <a href="pricing.html"><i class="fa-solid fa-tags"></i> Pricing</a>
+    <a href="analytics.html"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+    <a href="admin-login.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="top-bar">
+      <h1>Welcome, Admin</h1>
+      <div id="date-time"></div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Total Rides</h3>
+        <p>120</p>
+      </div>
+      <div class="card">
+        <h3>Total Users</h3>
+        <p>45</p>
+      </div>
+      <div class="card">
+        <h3>Bookings Today</h3>
+        <p>12</p>
+      </div>
+      <div class="card">
+        <h3>Revenue</h3>
+        <p>$3,450</p>
+      </div>
+    </div>
+
+    <div style="margin-top:40px;">
+      <h2>Quick Actions</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:20px;margin-top:15px;">
+        <a href="vehicles.html" class="card" style="flex:1;min-width:180px;justify-content:center;align-items:center;text-align:center;cursor:pointer;">
+          <i class="fa-solid fa-car" style="font-size:30px;margin-bottom:10px;"></i>
+          <p>Add/Edit Vehicles</p>
+        </a>
+        <a href="bookings.html" class="card" style="flex:1;min-width:180px;justify-content:center;align-items:center;text-align:center;cursor:pointer;">
+          <i class="fa-solid fa-calendar-check" style="font-size:30px;margin-bottom:10px;"></i>
+          <p>Manage Bookings</p>
+        </a>
+        <a href="pricing.html" class="card" style="flex:1;min-width:180px;justify-content:center;align-items:center;text-align:center;cursor:pointer;">
+          <i class="fa-solid fa-tags" style="font-size:30px;margin-bottom:10px;"></i>
+          <p>Update Pricing</p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Optional: show date/time in top bar
+    const dt = document.getElementById('date-time');
+    setInterval(()=>{
+      const now = new Date();
+      dt.textContent = now.toLocaleString();
+    },1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Book Your Ride | LuxRide</title>
+<style>
+:root {
+  --bg: #0f1115;
+  --card-bg: #1a1c23;
+  --text-light: #eaeaea;
+  --text-dark: #999;
+  --accent: #0d6efd;
+  --radius: 12px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+body { background: var(--bg); color: var(--text-light); line-height: 1.6; padding: 2rem 1rem; }
+
+.back-btn {
+  position: fixed; top: 20px; left: 20px; background: var(--bg); border: 1.5px solid var(--accent);
+  color: var(--text-light); padding: 0.6rem 1.2rem; border-radius: var(--radius); cursor: pointer;
+  font-size: 0.9rem; transition: 0.3s; z-index: 1000;
+}
+.back-btn:hover { background: var(--accent); color: #fff; }
+
+.booking-container {
+  background: var(--card-bg); border-radius: var(--radius); padding: 2rem; max-width: 500px;
+  margin: 3rem auto 0; text-align: center; box-shadow: 0 6px 25px rgba(0,0,0,0.5);
+}
+.booking-container h1 { color: var(--accent); font-size: 2rem; margin-bottom: 1rem; }
+.booking-container img {
+  width: 100%; max-width: 500px; height: auto; border-radius: var(--radius); margin-bottom: 1rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5); object-fit: contain;
+}
+.booking-container p { color: var(--text-dark); font-size: 0.9rem; margin-bottom: 1rem; }
+.booking-container .price { color: var(--accent); font-weight: 600; margin-bottom: 1.5rem; }
+
+form { display: flex; flex-direction: column; align-items: center; gap: 1rem; width: 100%; }
+input[type="text"], input[type="email"], input[type="date"] {
+  padding: 0.8rem 1rem; border-radius: var(--radius); border: 1px solid var(--text-dark);
+  background: var(--bg); color: var(--text-light); width: 100%; font-size: 1rem; font-family: "Poppins", sans-serif;
+}
+input[type="date"] { color-scheme: dark; }
+
+form button {
+  background: var(--accent); color: white; cursor: pointer; font-weight: 600; font-size: 1.1rem;
+  transition: 0.3s; padding: 0.8rem 1rem; border-radius: var(--radius); border: none; width: 100%;
+}
+form button:hover { opacity: 0.85; }
+
+@media (max-width: 768px) {
+  body { padding: 1rem;}
+  .booking-container { margin-top: 4rem; padding: 1.5rem;}
+  .booking-container h1 { font-size: 1.5rem;}
+  .back-btn { top: 15px; left: 15px; padding: 0.5rem 1rem;}
+}
+</style>
+</head>
+<body>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+<div class="booking-container">
+  <h1 id="carName">Loading...</h1>
+  <img id="carImg" src="" alt="Car Image" />
+  <p class="price" id="carPrice">Loading price...</p>
+  <p>Fill in your details below to book this car.</p>
+
+  <form id="bookingForm">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <input type="date" name="date" required>
+    <input type="text" name="location" placeholder="Pickup Location" required>
+    <button type="submit">Book Now</button>
+  </form>
+</div>
+
+<script>
+  // Prices for all cars
+  const carPrices = {
+    "1961 Jaguar": {day: 500, week: 3000},
+    "Ford Mustang": {day: 400, week: 2400},
+    "1957 Chevrolet Bel Air": {day: 350, week: 2100},
+    "Hindustan Ambassador": {day: 150, week: 900},
+    "Toyota supra": {day: 600, week: 3600},
+    "BMW M5": {day: 700, week: 4200},
+    "MUSTANG GT": {day: 450, week: 2700},
+    "Defender": {day: 500, week: 3000},
+    "Ford Endeavour": {day: 400, week: 2400},
+    "Fortuner": {day: 350, week: 2100},
+    "Jeep Wrangler": {day: 450, week: 2700},
+    "Rolls-Royce Phantom": {day: 1200, week: 7200},
+    "Bugatti Chiron": {day: 2500, week: 15000},
+    "G-wagon": {day: 900, week: 5400},
+    "Range Rover": {day: 800, week: 4800}
+  };
+
+  // Load car info from URL
+  const params = new URLSearchParams(window.location.search);
+  const car = params.get("car");
+  const img = params.get("img");
+
+  if (car) {
+    document.getElementById("carName").textContent = `Book Your ${car}`;
+    if (carPrices[car]) {
+      const priceInfo = carPrices[car];
+      document.getElementById("carPrice").textContent = `PER DAY - $${priceInfo.day} | PER WEEK - $${priceInfo.week}`;
+    } else {
+      document.getElementById("carPrice").textContent = "Price not available";
+    }
+  }
+
+  if (img) {
+    document.getElementById("carImg").src = decodeURIComponent(img);
+  }
+
+  // Handle form submit
+  const form = document.getElementById("bookingForm");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    alert(`Booking confirmed for ${car}!`);
+    form.reset();
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html ng-app="loginApp">
+<head>
+  <meta charset="UTF-8">
+  <title>LuxRide Login</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      /* Set background image via URL */
+      background: url("footer side bmw.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    /* Dark overlay for readability */
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 0;
+    }
+
+    /* Login container */
+    .login-container {
+      background: rgba(0, 0, 0, 0.75);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      width: 350px;
+      box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.2);
+      z-index: 1;
+      position: relative;
+    }
+
+    .login-container img {
+      width: 100px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    form { text-align: left; }
+
+    label { font-size: 14px; font-weight: bold; }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      margin-bottom: 12px;
+      border: 2px solid #555;
+      border-radius: 8px;
+      background: transparent;
+      color: white;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    input.ng-invalid.ng-touched { border-color: red; }
+    input.ng-valid.ng-touched { border-color: green; }
+
+    .error { color: red; font-size: 12px; margin-bottom: 10px; }
+    .success { color: #0f0; font-size: 14px; margin-top: 10px; }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid white;
+      background: transparent;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: white;
+      color: black;
+    }
+  </style>
+</head>
+<body ng-controller="LoginController">
+
+  <div class="overlay"></div>
+
+  <div class="login-container">
+    <img src="logo.png" alt="LuxRide Logo">
+    <h2>Login</h2>
+
+    <form name="loginForm" ng-submit="submitForm()" novalidate>
+      <div>
+        <label>Username:</label>
+        <input type="text" name="username" ng-model="user.username" required ng-minlength="3" />
+        <div class="error" ng-show="loginForm.username.$touched && loginForm.username.$invalid">
+          <span ng-show="loginForm.username.$error.required">Username is required.</span>
+          <span ng-show="loginForm.username.$error.minlength">Minimum 3 characters required.</span>
+        </div>
+      </div>
+
+      <div>
+        <label>Password:</label>
+        <input type="password" name="password" ng-model="user.password" required ng-minlength="6" />
+        <div class="error" ng-show="loginForm.password.$touched && loginForm.password.$invalid">
+          <span ng-show="loginForm.password.$error.required">Password is required.</span>
+          <span ng-show="loginForm.password.$error.minlength">Minimum 6 characters required.</span>
+        </div>
+      </div>
+
+      <button type="submit" ng-disabled="loginForm.$invalid" onclick="window.location.href= 'index.html'">Login</button>
+    </form>
+
+    <p class="success" ng-if="loginSuccess">Login successful!</p>
+    <p class="error" ng-if="loginFailed">Invalid username or password.</p>
+  </div>
+
+  <script>
+    var app = angular.module('loginApp', []);
+    app.controller('LoginController', function($scope) {
+      $scope.user = {};
+      $scope.loginSuccess = false;
+      $scope.loginFailed = false;
+
+      const validUsername = "user";
+      const validPassword = "123456";
+
+      $scope.submitForm = function() {
+        if ($scope.loginForm.$valid) {
+          if ($scope.user.username === validUsername && $scope.user.password === validPassword) {
+            $scope.loginSuccess = true;
+            $scope.loginFailed = false;
+          } else {
+            $scope.loginFailed = true;
+            $scope.loginSuccess = false;
+          }
+        }
+      };
+    });
+  </script>
+
+</body>
+</html>

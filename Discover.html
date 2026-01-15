@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select Car Category</title>
+
+<style>
+    /* Global body styles */
+    body {
+        font-family: Arial, sans-serif; /* Font style */
+        margin: 0; /* Remove default margin */
+        background: #111; /* Dark background */
+        color: #fff; /* Default text color */
+        padding: 20px; /* Padding around the page */
+    }
+
+    /* Main heading style */
+    h1 {
+        text-align: center; /* Center the text */
+        margin-bottom: 40px; /* Space below heading */
+        font-size: 2.5em; /* Large font size */
+        color: #f0f0f0; /* Light text color */
+        text-shadow: 2px 2px 10px #a0c5ff; /* Glow effect */
+    }
+
+    /* Container for the cards */
+    .container {
+        display: grid; /* Use CSS grid */
+        grid-template-columns: repeat(2, 1fr); /* 2 columns layout */
+        gap: 30px; /* Space between cards */
+        max-width: 1200px; /* Max width of container */
+        margin: auto; /* Center horizontally */
+    }
+
+    /* Card styling */
+    .card {
+        position: relative; /* Needed for shine effect */
+        overflow: hidden; /* Hide overflowing content */
+        border-radius: 12px; /* Rounded corners */
+        background: #222; /* Card background */
+        box-shadow: 0 8px 20px rgba(25, 97, 221, 0.4); /* Card shadow */
+        transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effects */
+    }
+
+    /* Card hover effect */
+    .card:hover {
+        transform: translateY(-10px) scale(1.03); /* Lift and scale */
+        box-shadow: 0 12px 25px rgba(16, 156, 237, 0.868); /* Stronger shadow */
+    }
+
+    /* Card image styling */
+    .card img {
+        width: 100%; /* Full width */
+        height: 200px; /* Fixed height */
+        object-fit: cover; /* Crop image without distortion */
+        display: block;
+        border-radius: 12px 12px 0 0; /* Rounded top corners */
+    }
+
+    /* Card content */
+    .card-content {
+        padding: 20px; /* Inner padding */
+    }
+
+    /* Card title */
+    .card h3 {
+        margin: 0 0 10px; /* Bottom margin only */
+        font-size: 1.5em; /* Font size */
+        color: #7adcf8; /* Light blue color */
+    }
+
+    /* Card description */
+    .card p {
+        font-size: 1em;
+        color: #ccc;
+        margin-bottom: 15px; /* Space before button */
+    }
+
+    /* Button styling */
+    .btn {
+        display: inline-block;
+        text-decoration: none; /* Remove underline */
+        background: linear-gradient(90deg, #2f04bd, #3995e0); /* Gradient background */
+        color: white; /* Text color */
+        padding: 12px 25px; /* Padding */
+        font-size: 0.95em;
+        font-weight: bold;
+        border-radius: 6px; /* Rounded corners */
+        transition: background 0.3s ease, transform 0.2s; /* Smooth hover effect */
+    }
+
+    /* Button hover effect */
+    .btn:hover {
+        background: linear-gradient(90deg, #0ac4dd, #031994); /* Gradient changes */
+        transform: scale(1.05); /* Slight zoom */
+    }
+
+    /* Shine effect on card */
+    .card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -75%; /* Start from left outside */
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+            120deg,
+            rgba(255,255,255,0) 0%,
+            rgba(255,255,255,0.4) 50%,
+            rgba(255,255,255,0) 100%
+        );
+        transform: skewX(-25deg); /* Skew for shine angle */
+    }
+
+    /* Trigger shine on hover */
+    .card:hover::after {
+        animation: shine 1s ease forwards;
+    }
+
+    /* Keyframes for shine animation */
+    @keyframes shine {
+        0% { left: -75%; }
+        100% { left: 125%; }
+    }
+
+    /* Specific styling for back button */
+    .back-btn {
+        margin-bottom: 20px; /* Space below button */
+        display: inline-block;
+    }
+
+</style>
+</head>
+<body>
+
+<!-- Back button linking to index page -->
+<a href="index.html" class="btn back-btn">⬅ Back</a>
+
+<!-- Main heading -->
+<h1>CHOOSE YOUR RIDES</h1>
+
+<!-- Grid container for car cards -->
+<div class="container">
+
+    <!-- Off-roading card -->
+    <div class="card">
+        <img src="offroad.png" alt="Off-Roading Cars">
+        <div class="card-content">
+            <h3>OFF-ROADING</h3>
+            <p>Built for extreme adventures and rugged terrains.</p>
+            <a href="offroad.html" class="btn">EXPLORE</a>
+        </div>
+    </div>
+
+    <!-- Vintage card -->
+    <div class="card">
+        <img src="vintage.png" alt="Vintage Cars">
+        <div class="card-content">
+            <h3>VINTAGE</h3>
+            <p>Classic cars that bring history and elegance to life.</p>
+            <a href="vintage.html" class="btn">EXPLORE</a>
+        </div>
+    </div>
+
+    <!-- Luxury card -->
+    <div class="card">
+        <img src="luxury.png" alt="Luxury Cars">
+        <div class="card-content">
+            <h3>LUXURY</h3>
+            <p>Experience comfort, technology, and style in every ride.</p>
+            <a href="luxury.html" class="btn">EXPLORE</a>
+        </div>
+    </div>
+
+    <!-- Sports card -->
+    <div class="card">
+        <img src="sports.png" alt="Sport Cars">
+        <div class="card-content">
+            <h3>SPORTS</h3>
+            <p>Speed, performance, and power engineered for thrill-seekers.</p>
+            <a href="sports.html" class="btn">EXPLORE</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

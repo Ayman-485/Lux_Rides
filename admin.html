@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LuxRide Admin Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    :root{
+      --bg: #0f1115;
+      --card: #15171c;
+      --accent: #0d6efd;
+      --muted: #bdbdbd;
+      --glass: rgba(255,255,255,0.03);
+      --radius: 12px;
+      --glass-2: rgba(255,255,255,0.02);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #050507 0%, #0c0d10 100%);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+
+    /* container */
+    .wrap{
+      width:100%;
+      max-width:960px;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:36px;
+      align-items:center;
+    }
+
+    /* left brand panel */
+    .brand {
+      padding:28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+      min-height:360px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:18px;
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .brand .logo {
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .brand .logo img{
+      height:56px;
+      width:56px;
+      object-fit:contain;
+      border-radius:10px;
+      background:var(--glass);
+      padding:6px;
+    }
+    .brand h1{
+      font-size:26px;
+      letter-spacing:1px;
+      margin-bottom:6px;
+    }
+    .brand p{
+      color:var(--muted);
+      line-height:1.6;
+      max-width:520px;
+    }
+    .brand .note{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* card */
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: var(--radius);
+      padding:28px;
+      box-shadow: 0 12px 40px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .card h2 {
+      margin-bottom:8px;
+      font-size:20px;
+    }
+    .card p.desc{
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:18px;
+    }
+
+    form .field {
+      margin-bottom:14px;
+    }
+    label {
+      display:block;
+      font-size:13px;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+
+    input[type="text"], input[type="password"]{
+      width:100%;
+      padding:12px 14px;
+      border-radius:10px;
+      background:var(--glass-2);
+      border:1px solid rgba(255,255,255,0.04);
+      color:#fff;
+      font-size:15px;
+      outline:none;
+      transition:box-shadow .15s, transform .08s;
+    }
+    input:focus{
+      box-shadow: 0 6px 18px rgba(13,110,253,0.12);
+      transform: translateY(-1px);
+      border-color: rgba(13,110,253,0.6);
+    }
+
+    .pw-row{
+      position:relative;
+      display:flex;
+      align-items:center;
+    }
+    .pw-toggle{
+      position:absolute;
+      right:10px;
+      top:50%;
+      transform:translateY(-50%);
+      background:transparent;
+      border:none;
+      color:var(--muted);
+      cursor:pointer;
+      font-size:14px;
+      padding:6px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .actions{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-top:18px;
+    }
+    .btn{
+      padding:12px 18px;
+      border-radius:10px;
+      border:2px solid rgba(255,255,255,0.06);
+      cursor:pointer;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:0.6px;
+      background:transparent;
+      color:#fff;
+      transition:all .18s ease;
+    }
+    .btn.primary{
+      background:linear-gradient(90deg, rgba(13,110,253,1), rgba(58,123,255,0.9));
+      border:none;
+      box-shadow: 0 10px 30px rgba(13,110,253,0.14);
+    }
+    .btn.primary:hover{ transform:translateY(-3px); }
+
+    .util {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .util a{ color:var(--muted); text-decoration:none; }
+    .util a:hover{ color:#fff; text-decoration:underline; }
+
+    .error {
+      margin-top:12px;
+      color:#ffb4b4;
+      background: rgba(255, 80, 80, 0.06);
+      padding:10px;
+      border-radius:8px;
+      border:1px solid rgba(255,80,80,0.08);
+      font-size:13px;
+    }
+
+    .small {
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* footer note */
+    .card .foot {
+      margin-top:18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    @media (max-width:880px){
+      .wrap{ grid-template-columns: 1fr; }
+      .brand{ order:2 }
+      .card{ order:1 }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap" role="main">
+    <!-- Brand / Info Panel -->
+    <section class="brand" aria-label="Brand panel">
+      <div class="logo">
+        <img src="logo.png" alt="LuxRide logo">
+        <div>
+          <div style="font-weight:700; font-size:18px;">LuxRide</div>
+          <div style="color:var(--muted); font-size:13px;">Admin Console</div>
+        </div>
+      </div>
+
+      <h1>Administrator Access</h1>
+      <p>
+        Manage vehicles, bookings, and site content here. Only authorized personnel should access this area.
+      </p>
+
+      <div class="note small">
+        Tip: For production, wire this form to a secure server endpoint (HTTPS) and implement session handling + CSRF protection.
+      </div>
+    </section>
+
+    <!-- Login Card -->
+    <section class="card" aria-label="Admin login">
+      <h2>Sign in to Admin</h2>
+      <p class="desc">Enter your administrator credentials to continue.</p>
+
+      <form id="admin-login-form" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" placeholder="admin@example.com or username" required autocomplete="username">
+        </div>
+
+        <div class="field pw-row">
+          <div style="width:100%">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="••••••••" required autocomplete="current-password" minlength="6">
+          </div>
+          <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Toggle password visibility">
+            <i class="fa-solid fa-eye" id="eye-icon"></i>
+          </button>
+        </div>
+
+        <div class="actions">
+          <div class="util">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input id="remember" type="checkbox" style="width:14px;height:14px;">
+              <span class="small">Remember me</span>
+            </label>
+          </div>
+
+          <div style="display:flex;gap:8px">
+            <button type="submit" class="btn primary" id="login-btn">Sign In</button>
+            <a class="btn" href="index.html" role="button" aria-label="Back to home">Back</a>
+          </div>
+        </div>
+
+        <div id="error-box" class="error" style="display:none;"></div>
+
+        <div class="foot small">
+          <div>Need help? <a href="#" id="forgot-link">Forgot password</a></div>
+          <div style="opacity:0.7">Secure access</div>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    // Elements
+    const form = document.getElementById('admin-login-form');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const errorBox = document.getElementById('error-box');
+    const pwToggle = document.getElementById('pw-toggle');
+    const eyeIcon = document.getElementById('eye-icon');
+
+    // Toggle password visibility
+    pwToggle.addEventListener('click', () => {
+      const t = passwordInput;
+      if (t.type === 'password') {
+        t.type = 'text';
+        eyeIcon.className = 'fa-solid fa-eye-slash';
+      } else {
+        t.type = 'password';
+        eyeIcon.className = 'fa-solid fa-eye';
+      }
+      t.focus();
+    });
+
+    // Simulated login for demo purposes.
+    // IMPORTANT: Replace this with server-side auth (POST over HTTPS)
+    const DEMO_ADMIN = {
+      username: 'admin',       // change or remove for production
+      password: 'admin123'     // change or remove for production
+    };
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = 'block';
+    }
+    function clearError() {
+      errorBox.style.display = 'none';
+      errorBox.textContent = '';
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearError();
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      // simple client-side validation
+      if (!username) {
+        showError('Please enter your username.');
+        usernameInput.focus();
+        return;
+      }
+      if (!password || password.length < 6) {
+        showError('Password must be at least 6 characters.');
+        passwordInput.focus();
+        return;
+      }
+
+      // ---------- Demo authentication (client-side) ----------
+      // NOTE: This is only for prototyping. Do NOT use client-side auth in production.
+      if (username === DEMO_ADMIN.username && password === DEMO_ADMIN.password) {
+        // success — redirect to admin dashboard
+        // Replace the following line with your server's successful login flow
+        window.location.href = 'admin-dashbord.html';
+        return;
+      }
+
+      // If you instead want to call a backend API, uncomment and adapt the fetch below:
+      /*
+      fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data.success) {
+           // store token or redirect
+           window.location.href = '/admin/dashboard';
+        } else {
+           showError(data.message || 'Invalid credentials');
+        }
+      }).catch(err => {
+        showError('Network error. Please try again later.');
+      });
+      return;
+      */
+
+      // Fallback error for demo
+      showError('Invalid credentials. For demo use: username "admin" and password "admin123" — replace with real backend.');
+    });
+  </script>
+</body>
+</html>
